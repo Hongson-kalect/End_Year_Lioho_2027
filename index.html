@@ -135,16 +135,17 @@ section{position:relative}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 16px 70px;overflow:hidden}
 .moon{
-  position:relative;z-index:2;width:min(560px,92vw);aspect-ratio:1;border-radius:50%;
+  --d:min(560px, 92vw, max(300px, 100vh - 110px));
+  position:relative;z-index:2;width:var(--d);height:var(--d);flex:none;border-radius:50%;
   background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#fdf0d6 55%,#f6dfb2 100%);
   box-shadow:0 0 0 6px rgba(246,210,122,.85),0 0 0 14px rgba(246,210,122,.18),0 0 80px 20px rgba(255,200,120,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12% 11%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--d)*.1) calc(var(--d)*.11);
 }
-.moon .co-vn{font-family:var(--serif);font-weight:700;color:var(--red-800);font-size:clamp(12px,3.2vw,17px);letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
-.moon .co-en{font-family:var(--serif);color:var(--gold-700);font-size:clamp(11px,2.7vw,14px);letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
-.moon .title{font-family:var(--script);color:var(--red-600);font-size:clamp(46px,13vw,86px);line-height:1;margin-top:clamp(10px,3vw,22px)}
-.moon .han{font-family:var(--han);font-weight:900;color:var(--red-500);font-size:clamp(28px,8vw,52px);letter-spacing:.12em;margin-top:6px}
-.moon .year{margin-top:clamp(8px,2.4vw,16px);display:flex;align-items:center;gap:10px;color:var(--gold-700);font-family:var(--serif);font-style:italic;font-size:clamp(13px,3.4vw,18px)}
+.moon .co-vn{font-family:var(--serif);font-weight:700;color:var(--red-800);font-size:max(11px,calc(var(--d)*.031));letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
+.moon .co-en{font-family:var(--serif);color:var(--gold-700);font-size:max(10px,calc(var(--d)*.025));letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+.moon .title{font-family:var(--script);color:var(--red-600);font-size:calc(var(--d)*.15);line-height:1;margin-top:calc(var(--d)*.035)}
+.moon .han{font-family:var(--han);font-weight:900;color:var(--red-500);font-size:calc(var(--d)*.092);letter-spacing:.12em;margin-top:6px}
+.moon .year{margin-top:calc(var(--d)*.026);display:flex;align-items:center;gap:10px;color:var(--gold-700);font-family:var(--serif);font-style:italic;font-size:max(12px,calc(var(--d)*.032))}
 .moon .year::before,.moon .year::after{content:"";width:36px;height:1px;background:var(--gold-500)}
 .swallow{position:absolute;width:34px;fill:var(--red-500);z-index:3}
 .hero .branch.tl{width:min(360px,70vw);top:10px;left:-30px}
@@ -297,9 +298,9 @@ html[lang="zh-Hant"] .cover-top h1{font-size:clamp(34px,9vw,50px);font-weight:90
 html[lang="zh-Hant"] .cover-top .eyebrow{letter-spacing:.2em;padding-left:.2em;font-size:13px}
 html[lang="zh-Hant"] .env-letter strong{font-size:24px;font-weight:900;letter-spacing:.12em;padding-left:.12em}
 html[lang="zh-Hant"] .env-to b{font-size:19px;font-weight:900;letter-spacing:.08em}
-html[lang="zh-Hant"] .moon .co-vn{font-family:var(--han);font-size:clamp(16px,4.4vw,24px);letter-spacing:.14em;padding-left:.14em}
-html[lang="zh-Hant"] .moon .title{font-size:clamp(40px,11.5vw,74px);font-weight:900;letter-spacing:.12em;padding-left:.12em}
-html[lang="zh-Hant"] .moon .han{font-family:var(--script);font-size:clamp(24px,6.5vw,40px);font-weight:700;letter-spacing:0;padding-left:0}
+html[lang="zh-Hant"] .moon .co-vn{font-family:var(--han);font-size:calc(var(--d)*.042);letter-spacing:.14em;padding-left:.14em}
+html[lang="zh-Hant"] .moon .title{font-size:calc(var(--d)*.13);font-weight:900;letter-spacing:.12em;padding-left:.12em}
+html[lang="zh-Hant"] .moon .han{font-family:var(--script);font-size:calc(var(--d)*.07);font-weight:700;letter-spacing:0;padding-left:0}
 html[lang="zh-Hant"] .sec-head h2{font-size:clamp(28px,7.5vw,40px);font-weight:900;letter-spacing:.12em;padding-left:.12em}
 html[lang="zh-Hant"] .big-script{font-size:clamp(32px,8.5vw,52px);font-weight:900;letter-spacing:.1em}
 html[lang="zh-Hant"] .letter p{text-align:left;letter-spacing:.02em}
@@ -308,9 +309,8 @@ html[lang="zh-Hant"] .tl-item h4{font-family:var(--han);font-weight:600;letter-s
 html[lang="zh-Hant"] .tl-item .alt{font-family:var(--sans);letter-spacing:0}
 .tl-item .alt{font-family:var(--han);font-size:14px;color:var(--ink-soft);letter-spacing:.06em}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-}
+/* Note: animations are intentionally kept even when Windows "Animation effects" is off
+   (prefers-reduced-motion), because the envelope opening is the core of the card. */
 </style>
 </head>
 <body class="locked">
@@ -575,7 +575,7 @@ const EVENT = {
   placeZh: "Norah 餐廳",                     // tên nhà hàng bản tiếng Trung
   addressZh: "永安（Vĩnh Yên）",
   mapQuery: "Nhà hàng Norah Vĩnh Yên",       // từ khoá tìm trên Google Maps
-  music: "music.mp3",                        // nếu có file nhạc thì đặt cùng thư mục; không có sẽ dùng nhạc tự tạo
+  music: "",                                 // để trống = nhạc ngũ cung tự tạo; muốn dùng bài riêng thì ghi "music.mp3" và đặt file cạnh index.html
   // [bắt đầu, kết thúc, tiếng Việt, tiếng Trung, nổi bật: 1 = mục chính, 2 = bốc thăm]
   program: [
     ["17:00", "17:25", "Đón khách", "接待賓客"],
@@ -753,10 +753,12 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-/* ---------- MUSIC ---------- */
+/* ---------- MUSIC ----------
+   The Tết melody is synthesised once (offline) into a WAV file in memory and played
+   through a normal <audio> element. That works on every browser, including iPhones
+   in silent mode and PCs that block live Web Audio. If EVENT.music points to an mp3,
+   that file is used instead. */
 const music = (() => {
-  let audioEl = null, ctx = null, master = null, timer = null, playing = false, useSynth = false;
-  // Tết-style pentatonic melody (G major pentatonic), plucked like a đàn tranh
   const N = {G3:196,A3:220,B3:246.94,D4:293.66,E4:329.63,G4:392,A4:440,B4:493.88,D5:587.33,E5:659.25,G5:783.99};
   const melody = [
     ["D5",1],["E5",.5],["D5",.5],["B4",1],["A4",1], ["G4",1],["A4",.5],["B4",.5],["D5",2],
@@ -765,58 +767,94 @@ const music = (() => {
     ["D5",.5],["E5",.5],["D5",.5],["B4",.5],["A4",1],["B4",1], ["G4",3],[null,1]
   ];
   const bass = ["G3","D4","E4","B3","G3","D4","A3","D4","G3","E4","D4","B3","A3","D4","G3","G3"];
-  const BEAT = 0.42;
-  function pluck(freq, t, dur, vol){
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+  const BEAT = 0.42, PHRASE = 32 * BEAT;
+
+  function buildOut(ac){
+    const master = ac.createGain();
+    const delay = ac.createDelay(), fb = ac.createGain(), wet = ac.createGain();
+    delay.delayTime.value = BEAT*0.75; fb.gain.value = .28; wet.gain.value = .3;
+    master.connect(ac.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ac.destination);
+    return master;
+  }
+  function pluck(ac, out, freq, t, dur, vol){
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(), g2 = ac.createGain();
+    const tail = Math.max(dur, .6);
     o.type = "triangle"; o2.type = "sine"; o.frequency.value = freq; o2.frequency.value = freq*2.005;
     f.type = "lowpass"; f.frequency.setValueAtTime(freq*6, t); f.frequency.exponentialRampToValueAtTime(freq*1.5, t+dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.012); g.gain.exponentialRampToValueAtTime(0.0001, t+Math.max(dur,0.6)*1.6);
-    const g2 = ctx.createGain(); g2.gain.value = .25;
-    o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(master);
-    o.start(t); o2.start(t); o.stop(t+Math.max(dur,.6)*1.7); o2.stop(t+Math.max(dur,.6)*1.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.012); g.gain.exponentialRampToValueAtTime(0.0001, t+tail*1.6);
+    g2.gain.value = .25;
+    o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(out);
+    o.start(t); o2.start(t); o.stop(t+tail*1.7); o2.stop(t+tail*1.7);
   }
-  function schedulePhrase(t0){
+  function phrase(ac, out, t0){
     let t = t0;
-    melody.forEach(([n,b]) => { if (n) pluck(N[n], t, b*BEAT, .22); t += b*BEAT; });
-    bass.forEach((n,i) => pluck(N[n]/2, t0 + i*2*BEAT, 2*BEAT, .12));
-    // little bell sparkle
-    [0,8,16,24].forEach(i => pluck(N.G5*2, t0+i*BEAT, .3, .03));
-    return t - t0;
+    melody.forEach(([n,b]) => { if (n) pluck(ac, out, N[n], t, b*BEAT, .22); t += b*BEAT; });
+    bass.forEach((n,i) => pluck(ac, out, N[n]/2, t0 + i*2*BEAT, 2*BEAT, .12));
+    [0,8,16,24].forEach(i => pluck(ac, out, N.G5*2, t0+i*BEAT, .3, .03));
   }
-  function startSynth(){
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (!master){
-      master = ctx.createGain(); master.gain.value = .0001;
-      const delay = ctx.createDelay(), fb = ctx.createGain(), wet = ctx.createGain();
-      delay.delayTime.value = BEAT*0.75; fb.gain.value = .28; wet.gain.value = .3;
-      master.connect(ctx.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ctx.destination);
-    }
-    ctx.resume();
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(.9, ctx.currentTime+1.2);
-    let next = ctx.currentTime + .1;
-    const loop = () => { while (next < ctx.currentTime + 2) next += schedulePhrase(next); };
+  function toWav(samples, sr){
+    const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
+    const w = (o, s) => [...s].forEach((c,i) => v.setUint8(o+i, c.charCodeAt(0)));
+    w(0,"RIFF"); v.setUint32(4, 36 + samples.length*2, true); w(8,"WAVE"); w(12,"fmt ");
+    v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true);
+    v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40, samples.length*2, true);
+    let peak = 0; for (const s of samples) peak = Math.max(peak, Math.abs(s));
+    const k = peak > 0 ? .85/peak : 1;
+    for (let i=0;i<samples.length;i++) v.setInt16(44+i*2, Math.max(-1, Math.min(1, samples[i]*k)) * 0x7fff, true);
+    return new Blob([buf], {type:"audio/wav"});
+  }
+  // Render two phrases and keep the second: it already contains the tails of the
+  // previous one, so it loops seamlessly.
+  async function renderLoop(){
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) throw new Error("no offline audio");
+    const sr = 32000, len = Math.ceil(sr*PHRASE*2);
+    const oc = new OAC(1, len, sr);
+    const out = buildOut(oc); out.gain.value = .9;
+    phrase(oc, out, 0); phrase(oc, out, PHRASE);
+    const rendered = await oc.startRendering();
+    const from = Math.round(sr*PHRASE);
+    return URL.createObjectURL(toWav(rendered.getChannelData(0).slice(from, from + Math.round(sr*PHRASE)), sr));
+  }
+
+  const audio = new Audio();
+  audio.loop = true; audio.preload = "auto"; audio.setAttribute("playsinline", "");
+  let playing = false, ready = false, fadeTimer = null;
+  const srcReady = (EVENT.music ? Promise.resolve(EVENT.music) : renderLoop())
+    .then(url => { audio.src = url; ready = true; })
+    .catch(() => { /* live fallback below */ });
+
+  // live Web Audio fallback (only if offline rendering is unavailable)
+  let ctx = null, liveOut = null, timer = null, next = 0;
+  function startLive(){
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = ctx || new AC(); liveOut = liveOut || buildOut(ctx); liveOut.gain.value = .9; ctx.resume();
+    next = ctx.currentTime + .1;
+    const loop = () => { while (next < ctx.currentTime + 2) { phrase(ctx, liveOut, next); next += PHRASE; } };
     loop(); timer = setInterval(loop, 500);
   }
-  function stopSynth(){
-    clearInterval(timer);
-    if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.0001, ctx.currentTime, .2); }
-    setTimeout(() => ctx && !playing && ctx.suspend(), 800);
+  function stopLive(){ clearInterval(timer); if (ctx) ctx.suspend(); }
+
+  function fadeIn(){
+    clearInterval(fadeTimer); audio.volume = 0;
+    fadeTimer = setInterval(() => { audio.volume = Math.min(.8, audio.volume + .05); if (audio.volume >= .8) clearInterval(fadeTimer); }, 80);
+  }
+  function playAudio(){
+    fadeIn();
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => { if (playing && !EVENT.music) startLive(); });
   }
   return {
-    async play(){
+    play(){
       playing = true;
-      if (!useSynth && EVENT.music){
-        try {
-          audioEl = audioEl || Object.assign(new Audio(EVENT.music), {loop:true, volume:.7});
-          await audioEl.play(); return;
-        } catch(e){ useSynth = true; }
-      }
-      startSynth();
+      if (ready) { playAudio(); return; }
+      // not rendered yet (very slow device): unlock the element inside the tap, then start when ready
+      audio.play().catch(() => {});
+      srcReady.then(() => { if (!playing) return; if (ready) playAudio(); else startLive(); });
     },
-    pause(){ playing = false; if (audioEl && !useSynth) audioEl.pause(); else stopSynth(); },
-    get playing(){ return playing; }
+    pause(){ playing = false; audio.pause(); stopLive(); },
+    get playing(){ return playing; },
+    get el(){ return audio; }
   };
 })();
 const musicBtn = document.getElementById("musicBtn");
@@ -852,7 +890,7 @@ lb.addEventListener("click", () => lb.classList.remove("show"));
 /* ---------- falling blossom petals ---------- */
 const petals = (() => {
   const c = document.getElementById("petals"), x = c.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false; // keep petals on every device
   let W, H, list = [], dpr = Math.min(devicePixelRatio || 1, 2);
   const resize = () => { W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
   resize(); addEventListener("resize", resize);

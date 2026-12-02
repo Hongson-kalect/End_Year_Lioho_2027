@@ -271,6 +271,43 @@ section{position:relative}
   .gallery{grid-auto-rows:26vw;gap:8px}
   .lantern{width:34px}
 }
+/* optical centring: letter-spacing adds trailing space, balance it on the left */
+.cover-top .eyebrow{padding-left:.32em}
+.cover-top .han{padding-left:.4em}
+.tap-hint{padding-left:.2em}
+.moon .co-en{padding-left:.18em}
+.moon .han{padding-left:.12em}
+.sec-head .kicker{padding-left:.3em}
+.card h3{padding-left:.25em}
+.cd span{padding-left:.15em}
+.scroll-cue{padding-left:.3em}
+.letter .han-note{padding-left:.14em}
+.closing .co span{padding-left:.2em}
+
+/* language switch */
+#langSw{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:75;display:flex;border:1.5px solid var(--gold-400);border-radius:999px;overflow:hidden;
+  background:rgba(92,7,11,.78);backdrop-filter:blur(4px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#langSw button{border:0;background:transparent;color:var(--gold-300);font:600 12.5px var(--sans);padding:7px 14px;cursor:pointer;letter-spacing:.04em}
+#langSw button[aria-pressed="true"]{background:linear-gradient(180deg,#ffe8a8,#e3b24f);color:var(--red-800)}
+
+/* Chinese typography */
+html[lang="zh-Hant"]{--script:"Noto Serif TC", serif}
+html[lang="zh-Hant"] body{font-family:"Be Vietnam Pro","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+html[lang="zh-Hant"] .cover-top h1{font-size:clamp(34px,9vw,50px);font-weight:900;letter-spacing:.18em;padding-left:.18em}
+html[lang="zh-Hant"] .cover-top .eyebrow{letter-spacing:.2em;padding-left:.2em;font-size:13px}
+html[lang="zh-Hant"] .env-letter strong{font-size:24px;font-weight:900;letter-spacing:.12em;padding-left:.12em}
+html[lang="zh-Hant"] .env-to b{font-size:19px;font-weight:900;letter-spacing:.08em}
+html[lang="zh-Hant"] .moon .co-vn{font-family:var(--han);font-size:clamp(16px,4.4vw,24px);letter-spacing:.14em;padding-left:.14em}
+html[lang="zh-Hant"] .moon .title{font-size:clamp(40px,11.5vw,74px);font-weight:900;letter-spacing:.12em;padding-left:.12em}
+html[lang="zh-Hant"] .moon .han{font-family:var(--script);font-size:clamp(24px,6.5vw,40px);font-weight:700;letter-spacing:0;padding-left:0}
+html[lang="zh-Hant"] .sec-head h2{font-size:clamp(28px,7.5vw,40px);font-weight:900;letter-spacing:.12em;padding-left:.12em}
+html[lang="zh-Hant"] .big-script{font-size:clamp(32px,8.5vw,52px);font-weight:900;letter-spacing:.1em}
+html[lang="zh-Hant"] .letter p{text-align:left;letter-spacing:.02em}
+html[lang="zh-Hant"] .letter .greet b{font-size:22px;font-weight:900}
+html[lang="zh-Hant"] .tl-item h4{font-family:var(--han);font-weight:600;letter-spacing:.04em}
+html[lang="zh-Hant"] .tl-item .alt{font-family:var(--sans);letter-spacing:0}
+.tl-item .alt{font-family:var(--han);font-size:14px;color:var(--ink-soft);letter-spacing:.06em}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
@@ -364,6 +401,11 @@ section{position:relative}
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 13.6V3h6v4h-4"/><circle cx="10" cy="17" r="3"/><path d="M3 3l18 18"/></svg>
 </button>
 
+<div id="langSw" role="group" aria-label="Ngôn ngữ / 語言">
+  <button type="button" data-lang="vi" aria-pressed="true">Tiếng Việt</button>
+  <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+</div>
+
 <!-- ============ MAIN LONG PAGE ============ -->
 <main id="main" aria-hidden="true">
 
@@ -384,7 +426,7 @@ section{position:relative}
   </section>
 
   <!-- LETTER -->
-  <section class="paper">
+  <section id="letter" class="paper">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Thư mời</div>
@@ -447,7 +489,7 @@ section{position:relative}
 
       <div class="map reveal">
         <iframe id="mapFrame" title="Bản đồ Nhà hàng Norah Vĩnh Yên" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <a id="mapLink" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mở Google Maps chỉ đường</a>
+        <a id="mapLink" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mở Google Maps chỉ đường</span></a>
       </div>
 
       <div class="photo wide-photo reveal" style="margin-top:50px"><img src="images/welcome.jpg" alt="Lễ tân trong tà áo dài đỏ đón khách tại cửa sảnh tiệc" loading="lazy"></div>
@@ -455,7 +497,7 @@ section{position:relative}
   </section>
 
   <!-- PROGRAM -->
-  <section class="paper alt">
+  <section id="program" class="paper alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Chương trình</div>
@@ -467,7 +509,7 @@ section{position:relative}
   </section>
 
   <!-- GALLERY -->
-  <section class="paper">
+  <section id="gallery" class="paper">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Khoảnh khắc</div>
@@ -484,7 +526,7 @@ section{position:relative}
   </section>
 
   <!-- NOTES -->
-  <section class="paper alt">
+  <section id="notes" class="paper alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Lưu ý nhỏ</div>
@@ -511,8 +553,8 @@ section{position:relative}
       </div>
       <p class="reveal">Chúc Anh/Chị và gia đình một năm mới an khang, thịnh vượng, vạn sự như ý. Hẹn gặp nhau tại buổi tiệc!</p>
       <div class="btn-row reveal">
-        <a class="btn gold" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Xem bản đồ</a>
-        <a class="btn ghost" id="calBtn" download="tiec-tat-nien.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
+        <a class="btn gold" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Xem bản đồ</span></a>
+        <a class="btn ghost" id="calBtn" download="tiec-tat-nien.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Lưu vào lịch</span></a>
       </div>
       <div class="co reveal">Công ty TNHH Công nghiệp Cơ khí Machine Works Việt Nam<span>Machine Works Vietnam Co., Ltd.</span></div>
     </div>
@@ -529,62 +571,160 @@ const EVENT = {
   start: "2027-01-16T17:00:00+07:00",      // giờ bắt đầu (ISO, múi giờ VN)
   end:   "2027-01-16T21:00:00+07:00",
   place: "Nhà hàng Norah Vĩnh Yên",         // tên nhà hàng
-  address: "TP. Vĩnh Yên",
+  address: "Vĩnh Yên",
+  placeZh: "Norah 餐廳",                     // tên nhà hàng bản tiếng Trung
+  addressZh: "永安（Vĩnh Yên）",
   mapQuery: "Nhà hàng Norah Vĩnh Yên",       // từ khoá tìm trên Google Maps
   music: "music.mp3",                        // nếu có file nhạc thì đặt cùng thư mục; không có sẽ dùng nhạc tự tạo
   // [bắt đầu, kết thúc, tiếng Việt, tiếng Trung, nổi bật: 1 = mục chính, 2 = bốc thăm]
   program: [
-    ["17:00", "17:25", "Đón khách", "接待宾客"],
-    ["17:25", "17:35", "Văn nghệ mở màn", "开场文艺表演"],
-    ["17:35", "17:45", "Khai mạc chương trình sự kiện cuối năm", "年终活动开幕", 1],
-    ["17:45", "17:50", "Trình chiếu video", "视频播放"],
-    ["17:50", "17:55", "Phát biểu của đại diện Ban lãnh đạo công ty", "公司领导代表致辞"],
-    ["17:55", "18:00", "Khai tiệc", "开宴", 1],
+    ["17:00", "17:25", "Đón khách", "接待賓客"],
+    ["17:25", "17:35", "Văn nghệ mở màn", "開場文藝表演"],
+    ["17:35", "17:45", "Khai mạc chương trình sự kiện cuối năm", "年終活動開幕", 1],
+    ["17:45", "17:50", "Trình chiếu video", "影片播放"],
+    ["17:50", "17:55", "Phát biểu của đại diện Ban lãnh đạo công ty", "公司領導代表致辭"],
+    ["17:55", "18:00", "Khai tiệc", "開宴", 1],
     ["18:00", "18:30", "Dùng tiệc", "用餐"],
-    ["18:30", "18:40", "Chương trình thi văn nghệ", "文艺比赛"],
-    ["18:40", "18:50", "Bốc thăm trúng thưởng – Giải khuyến khích", "抽奖 – 普獎", 2],
-    ["18:50", "19:05", "Chương trình thi văn nghệ", "文艺比赛"],
-    ["19:05", "19:15", "Bốc thăm trúng thưởng – Giải ba", "抽奖 – 三等獎", 2],
-    ["19:15", "19:25", "Chương trình thi văn nghệ", "文艺比赛"],
-    ["19:25", "19:35", "Bốc thăm giải khách", "", 2],
-    ["19:35", "19:45", "Bốc thăm trúng thưởng – Giải nhì", "抽奖 – 二等獎", 2],
-    ["19:45", "20:10", "Trao giải văn nghệ", "文艺节目颁奖环节", 1],
-    ["20:20", "20:30", "Bốc thăm trúng thưởng – Giải nhất", "抽奖 – 一等獎", 2],
-    ["20:30", "20:40", "Bốc thăm trúng thưởng – Giải bất ngờ", "抽奖", 2],
+    ["18:30", "18:40", "Chương trình thi văn nghệ", "文藝比賽"],
+    ["18:40", "18:50", "Bốc thăm trúng thưởng – Giải khuyến khích", "抽獎 – 普獎", 2],
+    ["18:50", "19:05", "Chương trình thi văn nghệ", "文藝比賽"],
+    ["19:05", "19:15", "Bốc thăm trúng thưởng – Giải ba", "抽獎 – 三等獎", 2],
+    ["19:15", "19:25", "Chương trình thi văn nghệ", "文藝比賽"],
+    ["19:25", "19:35", "Bốc thăm giải khách", "來賓抽獎", 2],
+    ["19:35", "19:45", "Bốc thăm trúng thưởng – Giải nhì", "抽獎 – 二等獎", 2],
+    ["19:45", "20:10", "Trao giải văn nghệ", "文藝節目頒獎", 1],
+    ["20:20", "20:30", "Bốc thăm trúng thưởng – Giải nhất", "抽獎 – 一等獎", 2],
+    ["20:30", "20:40", "Bốc thăm trúng thưởng – Giải bất ngờ", "抽獎 – 驚喜獎", 2],
     ["20:40", "20:45", "Chụp hình lưu niệm", "合影留念"],
-    ["20:45", "21:00", "Giao lưu văn nghệ tự do", ""]
+    ["20:45", "21:00", "Giao lưu văn nghệ tự do", "自由聯歡"]
   ]
 };
 
+/* =========================================================
+   BẢN DỊCH TIẾNG TRUNG (phồn thể) – [vị trí, nội dung]
+   ========================================================= */
+const CO_ZH = "越南六和機械有限公司";
+const ZH = [
+  [".cover-top .eyebrow", CO_ZH],
+  [".cover-top h1", "邀請函"],
+  [".env-letter small", "誠摯邀請"],
+  [".env-letter strong", "年終聚餐"],
+  [".env-letter span", "丁未年 · 2027 新春"],
+  [".env-to", '敬邀<b class="guest-name">各位同仁</b>'],
+  [".tap-hint", "點擊開啟信封"],
+  [".moon .co-vn", CO_ZH],
+  [".moon .title", "年終聚餐"],
+  [".moon .han", "Tiệc Tất Niên"],
+  [".moon .year", "丁未年 · 2027 新春"],
+  [".scroll-cue", "向下滑動<i></i>"],
+  ["#letter .kicker", "邀請函"],
+  ["#letter h2", "感謝有您"],
+  [".letter .greet", '敬愛的<b class="guest-name">各位同仁</b>：'],
+  [".letter p:nth-of-type(2)", "又一個充滿努力與汗水的年度即將畫下句點。每一件出廠的產品、每一張準時交付的訂單、每一班安全運轉的機台，都凝聚著<strong>越南六和機械</strong>大家庭每一位成員的心血。"],
+  [".letter p:nth-of-type(3)", "為感謝大家一整年的辛勤付出，一同回顧走過的路，並迎接安康興旺的新春，<strong>" + CO_ZH + "</strong>管理團隊誠摯邀請您蒞臨"],
+  [".letter p:nth-of-type(4)", '2026 年終聚餐<br><span style="font-family:var(--serif);font-style:italic;font-size:22px">Tiệc Tất Niên</span>'],
+  [".letter p:nth-of-type(5)", "讓我們一起舉杯同慶、分享喜悅，感謝一路並肩同行的夥伴，攜手迎接 2027 年更輝煌的新篇章。"],
+  [".letter p:nth-of-type(6)", "您的蒞臨，是我們最大的榮幸，也是這場聚會最珍貴的禮物。"],
+  [".letter .sign", '<em>敬邀</em><strong>公司管理團隊</strong><em style="font-size:13px">' + CO_ZH + "</em>"],
+  ["#details .kicker", "活動資訊"],
+  ["#details h2", "期待與您相見"],
+  [".card:nth-child(1) h3", "時間"],
+  [".card:nth-child(2) h3", "地點"],
+  [".card:nth-child(3) h3", "服裝"],
+  [".card:nth-child(3) .big", "自由穿搭"],
+  [".card:nth-child(3) .sub", "輕鬆得體，穿出您最喜歡的樣子"],
+  ["#countdown .cd:nth-child(1) span", "天"],
+  ["#countdown .cd:nth-child(2) span", "時"],
+  ["#countdown .cd:nth-child(3) span", "分"],
+  ["#countdown .cd:nth-child(4) span", "秒"],
+  ["#cdLabel", "距離舉杯時刻"],
+  ["#mapLink span", "開啟 Google 地圖導航"],
+  ["#program .kicker", "活動流程"],
+  ["#program h2", "歡樂之夜"],
+  ["#gallery .kicker", "精彩瞬間"],
+  ["#gallery h2", "回顧美好時光"],
+  [".g1 figcaption", "一起舉杯，乾杯！"],
+  [".g2 figcaption", "盡情歡唱"],
+  [".g3 figcaption", "溫馨的宴席"],
+  [".g4 figcaption", "喜氣洋洋的宴會廳"],
+  ["#notes .kicker", "溫馨提醒"],
+  ["#notes h2", "讓聚會更圓滿"],
+  [".note:nth-child(1) h4", "<i>1</i>提早入場"],
+  [".note:nth-child(1) p", "請於開幕前約 15 分鐘抵達，以便簽到、領取幸運號碼並拍照留念。"],
+  [".note:nth-child(2) h4", "<i>2</i>保管好抽獎券"],
+  [".note:nth-child(2) p", "每位來賓可於接待處領取一張抽獎券，豐富獎品等待幸運的您。"],
+  [".note:nth-child(3) h4", "<i>3</i>安全第一"],
+  [".note:nth-child(3) p", "喝酒不開車。請共乘或搭乘計程車，平安返家。"],
+  [".closing .big-script", "恭候您的光臨！"],
+  [".closing .wrap > p", "敬祝您與家人新年安康、興旺發達、萬事如意。聚會上見！"],
+  ["#mapBtn span", "查看地圖"],
+  ["#calBtn span", "加入行事曆"],
+  [".closing .co", CO_ZH + "<span>Machine Works Vietnam Co., Ltd.</span>"]
+];
 
-/* ---------- fill event info ---------- */
+/* ---------- event info + program (per language) ---------- */
 const start = new Date(EVENT.start), end = new Date(EVENT.end);
-const days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+const DAYS = { vi: ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"], zh: ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"] };
 const vnParts = d => {
-  const f = new Intl.DateTimeFormat("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,weekday:"short"});
+  const f = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
   const p = Object.fromEntries(f.formatToParts(d).map(x=>[x.type,x.value]));
-  const wd = new Date(d.getTime()+7*3600e3).getUTCDay();
-  return {...p, wdName: days[wd]};
+  return {...p, wd: new Date(d.getTime()+7*3600e3).getUTCDay()};
 };
 const sp = vnParts(start);
-document.getElementById("evTime").textContent = `${sp.hour}:${sp.minute}`;
-document.getElementById("evDate").textContent = `${sp.wdName}, ngày ${sp.day}/${sp.month}/${sp.year}`;
-document.getElementById("evPlace").textContent = EVENT.place;
-document.getElementById("evAddr").textContent = EVENT.address;
+let LANG = "vi";
+function renderInfo(){
+  const zh = LANG === "zh";
+  document.getElementById("evTime").textContent = `${sp.hour}:${sp.minute}`;
+  document.getElementById("evDate").textContent = zh
+    ? `${sp.year}年${+sp.month}月${+sp.day}日（${DAYS.zh[sp.wd]}）`
+    : `${DAYS.vi[sp.wd]}, ngày ${sp.day}/${sp.month}/${sp.year}`;
+  document.getElementById("evPlace").textContent = zh ? (EVENT.placeZh || EVENT.place) : EVENT.place;
+  document.getElementById("evAddr").textContent = zh ? (EVENT.addressZh || EVENT.address) : EVENT.address;
+}
+const tl = document.getElementById("timeline");
+function renderProgram(shown){
+  tl.innerHTML = "";
+  EVENT.program.forEach(([a,b,vi,zh,hl]) => {
+    const main = LANG === "zh" ? (zh || vi) : vi, alt = LANG === "zh" ? vi : zh;
+    const d = document.createElement("div"); d.className = "tl-item reveal" + (shown ? " in" : "") + (hl===1 ? " key" : hl===2 ? " lucky" : "");
+    d.innerHTML = `<time><b></b><small></small></time><div><h4></h4>${alt ? "<p class=alt></p>" : ""}</div>`;
+    d.querySelector("b").textContent = a; d.querySelector("small").textContent = b;
+    d.querySelector("h4").textContent = main; if (alt) d.querySelector(".alt").textContent = alt;
+    tl.appendChild(d);
+  });
+}
 const mapQ = encodeURIComponent(EVENT.mapQuery || (EVENT.place + " " + EVENT.address));
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + mapQ;
 document.getElementById("mapBtn").href = mapUrl;
 document.getElementById("mapLink").href = mapUrl;
 document.getElementById("mapFrame").src = "https://www.google.com/maps?q=" + mapQ + "&output=embed";
 
-const tl = document.getElementById("timeline");
-EVENT.program.forEach(([a,b,vi,zh,hl]) => {
-  const d = document.createElement("div"); d.className = "tl-item reveal" + (hl===1 ? " key" : hl===2 ? " lucky" : "");
-  d.innerHTML = `<time><b></b><small></small></time><div><h4></h4>${zh ? "<p class=zh></p>" : ""}</div>`;
-  d.querySelector("b").textContent = a; d.querySelector("small").textContent = b;
-  d.querySelector("h4").textContent = vi; if (zh) d.querySelector(".zh").textContent = zh;
-  tl.appendChild(d);
-});
+/* ---------- language switching ---------- */
+const original = new Map();
+let programRendered = false;
+function setLang(lang){
+  LANG = lang === "zh" ? "zh" : "vi";
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "vi";
+  ZH.forEach(([sel, zh]) => document.querySelectorAll(sel).forEach(el => {
+    if (!original.has(el)) original.set(el, el.innerHTML);
+    el.innerHTML = LANG === "zh" ? zh : original.get(el);
+  }));
+  document.title = LANG === "zh" ? "年終聚餐邀請函" : "Thiệp mời Tiệc Tất Niên";
+  document.getElementById("envelope").setAttribute("aria-label", LANG === "zh" ? "開啟邀請函" : "Mở thư mời");
+  document.querySelectorAll("#langSw button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  renderInfo();
+  renderProgram(programRendered); programRendered = true;
+  if (typeof tick === "function") tick();
+  try { localStorage.setItem("lang", LANG); } catch(e) {}
+}
+document.querySelectorAll("#langSw button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const initialLang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q) return q.toLowerCase().startsWith("zh") ? "zh" : "vi";
+  try { const s = localStorage.getItem("lang"); if (s) return s; } catch(e) {}
+  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "vi";
+})();
+setLang(initialLang);
 
 /* .ics calendar file */
 (function(){
@@ -601,7 +741,10 @@ function tick(){
   let ms = start - Date.now();
   if (ms <= 0){
     document.getElementById("countdown").style.display = "none";
-    document.getElementById("cdLabel").textContent = ms > start - end ? "Buổi tiệc đang diễn ra – chúc mọi người thật vui!" : "Cảm ơn Anh/Chị đã đến chung vui!";
+    const zh = LANG === "zh", during = Date.now() < end;
+    document.getElementById("cdLabel").textContent = during
+      ? (zh ? "聚會正在進行中，祝大家玩得開心！" : "Buổi tiệc đang diễn ra – chúc mọi người thật vui!")
+      : (zh ? "感謝您的蒞臨！" : "Cảm ơn Anh/Chị đã đến chung vui!");
     return;
   }
   const s = Math.floor(ms/1000), pad = n => String(n).padStart(2,"0");
